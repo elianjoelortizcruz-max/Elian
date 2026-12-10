@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>Elian</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101116;
+      color: #f5f5f7;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(116, 87, 255, .15), transparent 34rem),
+        #101116;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem clamp(1rem, 5vw, 4.5rem);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: inherit;
+      font-size: 1.05rem;
+      font-weight: 750;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 2.35rem;
+      height: 2.35rem;
+      place-items: center;
+      border-radius: .8rem;
+      background: linear-gradient(145deg, #a18bff, #7055ef);
+      color: white;
+      font-size: .82rem;
+      letter-spacing: 0;
+      box-shadow: 0 6px 24px rgba(112, 85, 239, .3);
+    }
+
+    .top-label {
+      color: #a4a4b2;
+      font-size: .84rem;
+    }
+
+    main {
+      width: min(1050px, calc(100% - 2rem));
+      margin: clamp(2.5rem, 7vw, 5rem) auto;
+    }
+
+    .intro { margin-bottom: 1.6rem; }
+
+    .eyebrow {
+      margin: 0 0 .65rem;
+      color: #b6a8ff;
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -.055em;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      max-width: 38rem;
+      margin: .8rem 0 0;
+      color: #a4a4b2;
+      line-height: 1.65;
+    }
+
+    .player-card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 1.15rem;
+      background: #191a22;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    .player {
+      position: relative;
+      display: grid;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(112, 85, 239, .2), transparent 35%),
+        #090a0f;
+    }
+
+    .player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .empty-state {
+      max-width: 25rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .play-icon {
+      display: grid;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 0 auto 1rem;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .07);
+      color: #c5baff;
+      font-size: 1.2rem;
+    }
+
+    .empty-state strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: .55rem 0 0;
+      color: #9b9ba8;
+      font-size: .9rem;
+      line-height: 1.55;
+    }
+
+    .controls { padding: clamp(1rem, 3vw, 1.5rem); }
+
+    .search-panel {
+      margin: 1.5rem 0;
+      padding: clamp(1rem, 3vw, 1.35rem);
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 1rem;
+      background: rgba(25, 26, 34, .82);
+    }
+
+    .search-panel label {
+      display: block;
+      margin-bottom: .65rem;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .search-help {
+      margin: .65rem 0 0;
+      color: #9b9ba8;
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    .controls label {
+      display: block;
+      margin-bottom: .65rem;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .input-row {
+      display: flex;
+      gap: .65rem;
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      padding: .85rem 1rem;
+      border: 1px solid #363743;
+      border-radius: .7rem;
+      outline: none;
+      background: #111219;
+      color: #f5f5f7;
+      font: inherit;
+    }
+
+    input::placeholder { color: #777785; }
+    input:focus { border-color: #9a87ff; box-shadow: 0 0 0 3px rgba(154, 135, 255, .15); }
+
+    button {
+      padding: .85rem 1.15rem;
+      border: 0;
+      border-radius: .7rem;
+      background: #8269ff;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+
+    button:hover { background: #947fff; }
+    button:active { transform: scale(.98); }
+
+    .status {
+      min-height: 1.3rem;
+      margin: .65rem 0 0;
+      color: #a4a4b2;
+      font-size: .82rem;
+    }
+
+    .status.error { color: #ff9a9a; }
+
+    footer {
+      margin-top: 1.5rem;
+      color: #777785;
+      font-size: .8rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .top-label { display: none; }
+      .input-row { flex-direction: column; }
+      button { width: 100%; }
+      main { margin-top: 2.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Elian home">
+      <span class="brand-mark" aria-hidden="true">E</span>
+      <span>Elian</span>
+    </a>
+    <span class="top-label">A little corner of the internet, just for videos</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Welcome in</p>
+      <h1 id="page-title">Elian</h1>
+      <p class="subtitle">Paste a YouTube link below and it will play right here. This is your personal video-watching page.</p>
+    </section>
+
+    <form class="search-panel" action="https://www.youtube.com/results" method="get" target="_blank" rel="noopener">
+      <label for="search-query">Search for videos on YouTube</label>
+      <div class="input-row">
+        <input id="search-query" name="search_query" type="search" placeholder="Try a topic, channel, or video title" required>
+        <button type="submit">Search YouTube</button>
+      </div>
+      <p class="search-help">Search results open on YouTube. Copy a video's link and paste it into the player below.</p>
+    </form>
+
+    <section class="player-card" aria-label="Video player">
+      <div class="player" id="player">
+        <div class="empty-state" id="empty-state">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <strong>Your video goes here</strong>
+          <p>Paste a YouTube link below to get started.</p>
+        </div>
+      </div>
+      <form class="controls" id="video-form">
+        <label for="video-url">YouTube video link</label>
+        <div class="input-row">
+          <input id="video-url" name="video-url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url" required>
+          <button type="submit">Play video</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Works with youtube.com and youtu.be links.</p>
+      </form>
+    </section>
+
+    <footer>
+      Videos are played from YouTube. This page doesn't upload or host video files.
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("video-form");
+    const input = document.getElementById("video-url");
+    const player = document.getElementById("player");
+    const emptyState = document.getElementById("empty-state");
+    const status = document.getElementById("status");
+
+    function getVideoId(value) {
+      let url;
+      try {
+        url = new URL(value);
+      } catch {
+        return null;
+      }
+
+      const host = url.hostname.toLowerCase().replace(/^www\./, "");
+      let id = null;
+
+      if (host === "youtu.be") {
+        id = url.pathname.split("/").filter(Boolean)[0];
+      } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+        if (url.pathname === "/watch") {
+          id = url.searchParams.get("v");
+        } else {
+          const match = url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/);
+          id = match ? match[1] : null;
+        }
+      }
+
+      return id && /^[\w-]{11}$/.test(id) ? id : null;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const videoId = getVideoId(input.value.trim());
+
+      if (!videoId) {
+        status.textContent = "That link doesn't look right. Paste a YouTube video link and try again.";
+        status.classList.add("error");
+        input.setAttribute("aria-invalid", "true");
+        return;
+      }
+
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}`;
+      iframe.title = "YouTube video player";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+
+      player.replaceChildren(iframe);
+      status.textContent = "Now playing. Paste another link any time to switch videos.";
+      status.classList.remove("error");
+      input.removeAttribute("aria-invalid");
+    });
+
+    input.addEventListener("input", () => {
+      status.classList.remove("error");
+      input.removeAttribute("aria-invalid");
+    });
+  </script>
+</body>
+</html>
